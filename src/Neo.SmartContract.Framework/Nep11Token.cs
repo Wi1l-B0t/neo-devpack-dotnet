@@ -160,7 +160,7 @@ namespace Neo.SmartContract.Framework
 
             Storage.Put(key, StdLib.Serialize(token));
             UpdateBalance(token.Owner, tokenId, +1);
-            TotalSupply++;
+            ++TotalSupply;
             PostTransfer(null, token.Owner, tokenId, null);
         }
 
@@ -172,7 +172,7 @@ namespace Neo.SmartContract.Framework
 
             Storage.Delete(key);
             UpdateBalance(token.Owner, tokenId, -1);
-            TotalSupply--;
+            --TotalSupply;
             PostTransfer(token.Owner, null, tokenId, null);
         }
 
